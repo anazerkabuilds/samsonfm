@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SamsonFM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .player {
+            width: 400px;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+            border: 2px solid #333;
+        }
+
+        .display {
+            background: linear-gradient(180deg, #0a3d0a, #052905);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 
+                inset 0 2px 10px rgba(0, 0, 0, 0.8),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.05);
+            border: 2px solid #1a1a1a;
+        }
+
+        .status {
+            color: #4ade80;
+            font-size: 14px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px #4ade80;
+            letter-spacing: 1px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #4a4a4a, #2a2a2a);
+            border: 3px solid #1a1a1a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+            box-shadow: 
+                0 8px 15px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+            transition: all 0.1s;
+            position: relative;
+        }
+
+        .play-btn:hover {
+            background: linear-gradient(145deg, #5a5a5a, #3a3a3a);
+        }
+
+        .play-btn:active {
+            box-shadow: 
+                inset 0 2px 10px rgba(0, 0, 0, 0.8),
+                inset 0 1px 2px rgba(0, 0, 0, 0.9);
+            transform: translateY(2px);
+        }
+
+        .volume-section {
+            background: linear-gradient(145deg, #252525, #1a1a1a);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 
+                inset 0 2px 5px rgba(0, 0, 0, 0.5),
+                0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .volume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .volume-label {
+            color: #aaa;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .volume-value {
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .volume-slider {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(180deg, #1a1a1a, #2a2a2a);
+            outline: none;
+            border-radius: 10px;
+            box-shadow: 
+                inset 0 2px 5px rgba(0, 0, 0, 0.8),
+                0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid #0a0a0a;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(145deg, #5a5a5a, #3a3a3a);
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #1a1a1a;
+            box-shadow: 
+                0 3px 8px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .volume-slider::-webkit-slider-thumb:active {
+            box-shadow: 
+                inset 0 2px 5px rgba(0, 0, 0, 0.8),
+                0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(145deg, #5a5a5a, #3a3a3a);
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #1a1a1a;
+            box-shadow: 
+                0 3px 8px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .led-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #333;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        .led-indicator.active {
+            background: #4ade80;
+            box-shadow: 
+                0 0 10px #4ade80,
+                0 0 20px rgba(74, 222, 128, 0.5),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="player">
+        <div class="display">
+            <div class="status" id="status">
+                <span class="led-indicator" id="ledIndicator"></span>READY
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="play-btn" id="playBtn">▶</button>
+        </div>
+
+        <div class="volume-section">
+            <div class="volume-header">
+                <span class="volume-label">Громкость</span>
+                <span class="volume-value" id="volumeValue">50%</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="volume-slider" id="volumeSlider">
+        </div>
+    </div>
+
+    <audio id="radio" preload="none">
+        <source src="https://listen.myrh.ru/kfcgang" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const radio = document.getElementById('radio');
+        const playBtn = document.getElementById('playBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeValue = document.getElementById('volumeValue');
+        const status = document.getElementById('status');
+        const ledIndicator = document.getElementById('ledIndicator');
+        
+        let isPlaying = false;
+
+        radio.volume = 0.5;
+
+        function updateStatus(text, active = false) {
+            status.innerHTML = `<span class="led-indicator ${active ? 'active' : ''}" id="ledIndicator"></span>${text}`;
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                radio.pause();
+                playBtn.textContent = '▶';
+                updateStatus('STOPPED', false);
+                isPlaying = false;
+            } else {
+                radio.play();
+                playBtn.textContent = '⏸';
+                updateStatus('PLAYING', true);
+                isPlaying = true;
+            }
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            const volume = e.target.value / 100;
+            radio.volume = volume;
+            volumeValue.textContent = e.target.value + '%';
+        });
+
+        radio.addEventListener('error', () => {
+            updateStatus('ERROR', false);
+        });
+
+        radio.addEventListener('playing', () => {
+            updateStatus('Вы слушаете СамсонФМ!', true);
+        });
+
+        radio.addEventListener('waiting', () => {
+            updateStatus('Грузим', true);
+        });
+    </script>
+</body>
+</html>
